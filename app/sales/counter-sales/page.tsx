@@ -151,23 +151,33 @@ export default function CounterSalesPage() {
 
   const handlePrint = (order: CounterOrder) => {
     const receiptData: ReceiptData = {
-      orderId: order.id,
       billNumber: order.billNumber,
-      date: new Date(order.createdAt).toLocaleDateString("en-IN"),
-      time: new Date(order.createdAt).toLocaleTimeString("en-IN"),
+      createdAt: order.createdAt,
       customer: {
         name: order.customer?.name || "Walk-in Customer",
         phone: order.customer?.phone || "",
       },
-      items: order.items || [],
+      items: (order.items || []).map((it: any) => ({
+        productName: it.productName || "Item",
+        variantName: it.variantName,
+        barcode: it.barcode,
+        salePrice: it.salePrice || it.price || 0,
+        price: it.salePrice || it.price || 0,
+        quantity: it.quantity || 1,
+        taxRate: it.taxRate,
+        isTaxInclusive: it.isTaxInclusive,
+        taxAmount: it.taxAmount,
+        subtotal: it.subtotal || it.total || 0,
+        employeeName: it.employeeName,
+        employeeNumericId: it.employeeNumericId,
+      })),
       subtotal: order.subtotal,
-      discount: order.discount,
-      cgst: (order.tax || 0) / 2,
-      sgst: (order.tax || 0) / 2,
+      tax: order.tax || 0,
+      discount: order.discount || 0,
       grandTotal: order.grandTotal || order.total,
       paymentMethod: order.paymentMethod,
       splitDetails: order.splitDetails,
-      settledBy: order.settledBy || "Cashier",
+      staffName: order.settledBy || "Cashier",
     };
     setReceiptToPrint(receiptData);
     setIsReceiptModalOpen(true);
@@ -429,8 +439,9 @@ export default function CounterSalesPage() {
         {isReceiptModalOpen && receiptToPrint && (
           <PosReceiptModal
             isOpen={isReceiptModalOpen}
+            receipt={receiptToPrint}
             onClose={() => setIsReceiptModalOpen(false)}
-            receiptData={receiptToPrint}
+            onNewSale={() => setIsReceiptModalOpen(false)}
           />
         )}
       </div>

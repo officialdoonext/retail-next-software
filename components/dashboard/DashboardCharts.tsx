@@ -309,7 +309,7 @@ export default function DashboardCharts(props: ChartDataProps) {
           </div>
 
           <div className="h-52 w-full relative flex items-center justify-center">
-            {stats.totalRevenue > 0 ? (
+            {(stats?.totalRevenue ?? 0) > 0 ? (
               <>
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
@@ -336,7 +336,7 @@ export default function DashboardCharts(props: ChartDataProps) {
                     Total
                   </span>
                   <span className="text-xs sm:text-sm font-extrabold text-slate-800">
-                    {formatCurrency(stats.totalRevenue)}
+                    {formatCurrency(stats?.totalRevenue ?? 0)}
                   </span>
                 </div>
               </>
