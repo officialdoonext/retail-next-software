@@ -1,12 +1,15 @@
 export type DateFilterType =
   | "today"
   | "yesterday"
+  | "last_7_days"
+  | "last_30_days"
   | "this_week"
   | "last_week"
   | "this_month"
   | "last_month"
   | "this_year"
   | "last_year"
+  | "all"
   | "custom";
 
 export interface DateRange {
@@ -35,6 +38,31 @@ export function getDateRange(type: DateFilterType, customStart?: string, customE
         startDate: startOfDay(y),
         endDate: endOfDay(y),
         label: "Yesterday",
+      };
+    }
+    case "last_7_days": {
+      const s = new Date(now);
+      s.setDate(s.getDate() - 6);
+      return {
+        startDate: startOfDay(s),
+        endDate: endOfDay(now),
+        label: "Last 7 Days",
+      };
+    }
+    case "last_30_days": {
+      const s = new Date(now);
+      s.setDate(s.getDate() - 29);
+      return {
+        startDate: startOfDay(s),
+        endDate: endOfDay(now),
+        label: "Last 30 Days",
+      };
+    }
+    case "all": {
+      return {
+        startDate: new Date(0),
+        endDate: endOfDay(now),
+        label: "All Time",
       };
     }
     case "this_week": {

@@ -8,6 +8,8 @@ export interface OrderCustomer {
 export interface OrderItem {
   productId: string;
   productName: string;
+  categoryName?: string;
+  employeeName?: string;
   variantId?: string | null;
   variantName?: string | null;
   barcode?: string;
@@ -30,15 +32,18 @@ export interface Order {
   discountType?: string;
   cgst: number;
   sgst: number;
+  tax?: number;
   cgstPercent?: number;
   sgstPercent?: number;
   isPriceInclusiveGst?: boolean;
   roundOff?: number;
   grandTotal: number;
+  total?: number;
   paymentMethod: "CASH" | "UPI" | "CARD" | "SPLIT";
   splitDetails?: { upi: number; cash: number; card: number } | null;
   notes?: string;
   settledBy?: string;
+  cashierName?: string;
   createdAt: number;
 }
 
